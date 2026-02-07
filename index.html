@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mein persönlicher Bereich</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="lock-screen" class="lock-screen">
+    <div class="card">
+      <h1>Privater Bereich</h1>
+      <p>Gib dein Passwort ein, um Zugriff zu erhalten.</p>
+      <form id="unlock-form">
+        <label for="password">Passwort</label>
+        <input id="password" type="password" autocomplete="current-password" required />
+        <button type="submit">Entsperren</button>
+        <p id="unlock-error" class="error" aria-live="polite"></p>
+      </form>
+      <small class="hint">Tipp: Du kannst das Passwort in <code>app.js</code> anpassen.</small>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <header class="app-header">
+      <div>
+        <h1>Hallo, Henri!</h1>
+        <p>Dies ist dein persönlicher Space mit allem, was dir wichtig ist.</p>
+      </div>
+      <button id="lock-button" class="ghost">Sperren</button>
+    </header>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Über mich</h2>
+        <p>Hier kannst du deine wichtigsten Fakten, Ziele und Erinnerungen festhalten.</p>
+        <ul>
+          <li><strong>Werte:</strong> Familie, Freiheit, Kreativität</li>
+          <li><strong>Fokus:</strong> Gesundheit, Lernen, Projekte</li>
+          <li><strong>Motto:</strong> Jeden Tag ein bisschen besser.</li>
+        </ul>
+      </article>
+
+      <article class="panel">
+        <h2>Was ich weiß</h2>
+        <textarea id="knowledge" rows="8" placeholder="Schreibe hier alles rein, was du weißt oder lernen möchtest."></textarea>
+        <button data-save="knowledge">Speichern</button>
+        <p class="note">Alles wird lokal im Browser gespeichert.</p>
+      </article>
+
+      <article class="panel">
+        <h2>Was mir wichtig ist</h2>
+        <textarea id="important" rows="8" placeholder="Deine Prioritäten, Menschen, Erinnerungen."></textarea>
+        <button data-save="important">Speichern</button>
+      </article>
+
+      <article class="panel">
+        <h2>Was ich brauche</h2>
+        <textarea id="needs" rows="8" placeholder="To-dos, Besorgungen, nächste Schritte."></textarea>
+        <button data-save="needs">Speichern</button>
+      </article>
+    </section>
+
+    <section class="grid">
+      <article class="panel">
+        <h2>Kalender</h2>
+        <form id="calendar-form" class="stack">
+          <label for="event-date">Datum</label>
+          <input id="event-date" type="date" required />
+          <label for="event-title">Eintrag</label>
+          <input id="event-title" type="text" placeholder="z.B. Training, Geburtstag" required />
+          <button type="submit">Hinzufügen</button>
+        </form>
+        <ul id="calendar-list" class="list"></ul>
+      </article>
+
+      <article class="panel">
+        <h2>Wetter in Schwarzenbek</h2>
+        <div id="weather" class="weather">
+          <p>Lade Wetterdaten...</p>
+        </div>
+        <button id="refresh-weather" class="ghost">Aktualisieren</button>
+        <p class="note">Datenquelle: open-meteo.com (ohne API-Key).</p>
+      </article>
+
+      <article class="panel">
+        <h2>Daten über mich</h2>
+        <div class="stats">
+          <div>
+            <h3>Geburtsdatum</h3>
+            <p>—</p>
+          </div>
+          <div>
+            <h3>Stärken</h3>
+            <p>—</p>
+          </div>
+          <div>
+            <h3>Lieblingsorte</h3>
+            <p>—</p>
+          </div>
+        </div>
+        <p class="note">Fülle diese Sektion nach und nach mit deinen Daten.</p>
+      </article>
+
+      <article class="panel">
+        <h2>Eigener ChatGPT-Chat</h2>
+        <div id="chat" class="chat">
+          <div id="chat-messages" class="chat-messages"></div>
+          <form id="chat-form" class="chat-form">
+            <input id="chat-input" type="text" placeholder="Schreibe deine Nachricht..." required />
+            <button type="submit">Senden</button>
+          </form>
+        </div>
+        <p class="note">Dieser Chat ist lokal und verbindet sich nicht mit externen Diensten.</p>
+      </article>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
